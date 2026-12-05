@@ -18,6 +18,26 @@ jobs:
         run: |
           mkdir src
           unzip -q ./*.zip -d src
+      - name: Fix settings
+        run: |
+          cd src/APKFORGE_Android_V3
+          cat > settings.gradle.kts <<'EOF'
+          pluginManagement {
+              repositories {
+                  google()
+                  mavenCentral()
+                  gradlePluginPortal()
+              }
+          }
+          dependencyResolutionManagement {
+              repositories {
+                  google()
+                  mavenCentral()
+              }
+          }
+          rootProject.name = "APKFORGE_Android_V3"
+          include(":app")
+          EOF
       - name: Build debug APK
         run: |
           cd src/APKFORGE_Android_V3
